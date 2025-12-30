@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  timescaledb:
+    image: timescale/timescaledb-ha:pg14-latest
+    container_name: sigop_timescale
+    environment:
+      POSTGRES_DB: sigop
+      POSTGRES_USER: sigop
+      POSTGRES_PASSWORD: sigop123
+    ports:
+      - "5433:5432"
+    volumes:
+      - tsdata:/var/lib/postgresql/data
+
+volumes:
+  tsdata:
